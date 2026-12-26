@@ -46,19 +46,36 @@ const limiter = rateLimit({
  * @param {typeof import('express')} express - Express module reference
  */
 const bootstrap = (app, express) => {
-    // 1. CORS first: dynamically reflects origin and supports credentials cleanly in 3 lines
-    app.use(cors({ origin: true, credentials: true }));
+    // 1. CORS first: dynamically reflects origin and supports credentials cleanly
+    const corsOptions = { origin: true, credentials: true };
+    app.use(cors(corsOptions));
+    app.options("*", cors(corsOptions));
 
-    // 2. Helmet: allows loading cross-origin static assets (images, avatars)
-    app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+    // 2. Helmet: allows loading cross-origin static assets and Google OAuth popups
+    app.use(
+        helmet({
+            crossOriginResourcePolicy: { policy: "cross-origin" },
+            crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" }
+        })
+    );
 
     // 3. Security & Body Parsers
     app.use(limiter);
     app.use("/uploads", express.static(path.resolve("./src/uploads")));
     app.use(express.json());
 
-    // 4. Database Initialization
-    connectDB();
+    // 4. Database Initialization (warm on boot + awaited per-request for serverless cold starts)
+    connectDB().catch(() => {});
+    app.use(async (req, res, next) => {
+        try {
+            if (req.path !== "/") {
+                await connectDB();
+            }
+            next();
+        } catch (err) {
+            next(new Error(err?.message || "Database connection failed", { cause: 500 }));
+        }
+    });
 
     // 5. Root Health Check / Welcome Endpoint
     app.get("/", (req, res, next) => {

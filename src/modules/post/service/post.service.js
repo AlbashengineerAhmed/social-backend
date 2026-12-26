@@ -351,7 +351,7 @@ export const getPostById = asyncHandler(async (req, res, next) => {
     }
 
     const sanitized = sanitizePostWithOriginal(post, viewerId);
-    const feUrl = process.env.FE_URL || "http://localhost:5173";
+    const feUrl = (process.env.FE_URL || "https://social-frontend-eta-ruddy.vercel.app").replace(/\/+$/, "");
     const postUrl = `${feUrl}/post/${post._id}`;
 
     return successResponse({
