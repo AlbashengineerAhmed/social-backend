@@ -270,6 +270,10 @@ export const resetEmail = asyncHandler(async (req, res, next) => {
 export const updatePassword = asyncHandler(async (req, res, next) => {
     const { oldPassword, password } = req.body;
 
+    if (!req.user.password) {
+        return next(new Error("Google-authenticated accounts do not have a current password. Use Forgot Password to set one.", { cause: 400 }));
+    }
+
     if (!compareHash({ plainText: oldPassword, hashValue: req.user.password })) {
         return next(new Error("In-valid old password", { cause: 400 }));
     }

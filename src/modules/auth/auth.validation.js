@@ -35,10 +35,11 @@ export const login = joi.object().keys({
     })
 }).required();
 
-/** Schema for Google OAuth token login */
+/** Schema for Google OAuth token or authorization code login */
 export const loginWithGmail = joi.object().keys({
-    idToken: joi.string().required()
-}).required();
+    idToken: joi.string().trim(),
+    code: joi.string().trim()
+}).or("idToken", "code").required();
 
 /** Schema for forgot password request */
 export const forgotPassword = joi.object().keys({

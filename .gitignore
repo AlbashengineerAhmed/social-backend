@@ -6,5 +6,3 @@ src/config/.env.dev
 uploads
 *.log
 .DS_Store
-check-db.js
-test_integration.js
