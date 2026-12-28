@@ -1,8 +1,12 @@
 # 🌐 SocialApp — Enterprise Social Media Backend API
 
-> **Architecture:** Clean Layered Architecture (`Controller` ➔ `Service` ➔ `DB Service`)  
-> **Format:** ECMAScript Modules (`"type": "module"`)  
-> **Deployment Target:** Vercel Serverless / Render / Railway  
+[![Live API](https://img.shields.io/badge/Live_API-Vercel-1877F2?style=for-the-badge&logo=vercel)](https://social-backend-eta-indol.vercel.app/)
+[![Express.js](https://img.shields.io/badge/Express.js-4.21-000000?style=for-the-badge&logo=express)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_8.7-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Socket.IO](https://img.shields.io/badge/Socket.IO-4.8-010101?style=for-the-badge&logo=socket.io)](https://socket.io/)
+
+> **Live API:** https://social-backend-eta-indol.vercel.app/ · **Live Frontend:** https://social-frontend-eta-ruddy.vercel.app/ · **Frontend Repo:** https://github.com/AlbashengineerAhmed/social-frontend  
+> **Architecture:** Clean Layered Architecture (`Controller` ➔ `Service` ➔ `DB Service`) · **Format:** ESM (`"type": "module"`) · **Deployment:** Vercel Serverless
 
 ---
 
